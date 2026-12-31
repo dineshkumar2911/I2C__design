@@ -1,5 +1,8 @@
 # I²C Master–Slave Controller | Verilog RTL
 
+## I²C (Inter-Integrated Circuit)?
+
+I²C (Inter-Integrated Circuit) is a synchronous, serial communication protocol used to transfer data between integrated circuits such as microcontrollers, sensors, EEPROMs, and other peripheral devices. It uses only two communication lines: **SDA (Serial Data Line)** for transferring data and **SCL (Serial Clock Line)** for synchronizing communication. I²C follows a master-slave architecture, where the master generates the clock and initiates communication, while slave devices respond to the master's requests. Each slave is identified by a unique 7-bit or 10-bit address, allowing multiple slaves to share the same SDA and SCL bus. Communication begins with a **START condition**, followed by the slave address and a Read/Write (R/W) bit. The addressed slave responds with an **ACK (Acknowledge)** or **NACK (Not Acknowledge)** bit. Data is transferred in 8-bit bytes, with an acknowledgment bit after each byte. A **STOP condition** terminates the transaction, while a repeated START allows the master to begin another transaction without releasing the bus. I²C uses open-drain outputs with pull-up resistors, enabling multiple devices to share the bus safely. Common I²C operating speeds include Standard Mode (100 kHz), Fast Mode (400 kHz), and Fast Mode Plus (1 MHz). Its simple wiring, address-based communication, and support for multiple devices make I²C widely used in embedded systems and ASIC designs.
 ## 1. Project Overview
 
 This project implements a **memory-mapped I²C communication system** using Verilog HDL. It contains an I²C Master, an I²C Slave, and a self-checking simulation testbench.
